@@ -1,0 +1,467 @@
+<!doctype html>
+<!--
+  Kan Öland leva året runt?
+  Underprojektet levaaretrunt i repot kentlundgren/Oland.
+
+  SÅ ÄR FILEN UPPBYGGD
+    1. <style>   Utseende: färger, sidram, rutor, diagram, tabeller, källista och teknikruta.
+    2. <body>    Brödsmulor, kort svar, tre delar (turism, helårsboende, kommunernas ekonomi),
+                 öppna frågor, källor, sidfot, GitHub-länk och teknikruta.
+    3. <script>  Data, hjälpfunktioner, tre diagram, tabeller, förklaringsruta och teknikruta.
+
+  NÄR SIFFROR UPPDATERAS
+    Ändra i objektet DATA i skriptet. Diagram och datatabeller ritas om från det.
+    Siffror i löptexten, nyckeltalen och jämförelsetabellen är skrivna för hand och måste
+    ändras på samma gång.
+
+  UPPDATERING 2026-12-18: första versionen. Version 1.0.
+  UPPDATERING 2026-12-18: flyttad från repots rot till undermappen levaaretrunt. Version 1.1.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kan Öland leva året runt?</title>
+<meta name="description" content="Turism, helårsboende och kommunernas ekonomi på Öland, i siffror från Tillväxtverket, SCB och Visita.">
+<style>
+/* ---------- Färger och grundmått ----------
+   Alla färger ligger som variabler här, så att de ändras på ett enda ställe.
+   --borg och --morb är kommunernas färger och är desamma i alla diagram. */
+:root{
+  --bg:#f7f8fa; --card:#fff; --ink:#1c2742; --mut:#5b6477; --line:#dde1e8;
+  --acc:#2f5d9e; --note:#eaf1fb;
+  --borg:#257de0; --morb:#f47230; --avdrag:#8b93a3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+main,nav.crumbs,footer{max-width:820px;margin:0 auto;padding:0 16px}
+a{color:var(--acc)}
+h1{line-height:1.25;margin:18px 0 6px;font-size:1.8rem}
+h2{font-size:1.3rem;line-height:1.3;margin:0 0 10px}
+h3{font-size:1.02rem;margin:20px 0 6px}
+
+/* ---------- Brödsmulor överst ---------- */
+nav.crumbs{padding-top:14px;font-size:14px}
+nav.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+nav.crumbs li+li::before{content:"›";margin-right:6px;color:var(--mut)}
+
+/* ---------- Rutor för varje del ---------- */
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.svar{background:var(--note);border-left:4px solid var(--acc);border-radius:6px;padding:12px 16px;margin:16px 0}
+.svar p{margin:0 0 8px}
+.svar p:last-child{margin:0}
+.slutsats{font-weight:600;margin:0 0 12px}
+.liten{font-size:14px;color:var(--mut)}
+
+/* ---------- Nyckeltal: stora siffror med en kort förklaring ---------- */
+.tal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.tal div{border-top:2px solid var(--line);padding-top:8px;font-size:14px;line-height:1.4}
+.tal b{display:block;font-size:1.6rem;line-height:1.2}
+@media (max-width:560px){
+  .tal{grid-template-columns:1fr;gap:10px}
+}
+
+/* ---------- Diagram ----------
+   Diagrammen ritas som SVG av skriptet, i samma bredd som rutan. */
+figure{margin:18px 0 0}
+.dtitel{font-weight:600;margin:0}
+.dunder{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.forklaring{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 6px}
+.forklaring span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--f)}
+.diagram svg{display:block;width:100%;height:auto;overflow:visible}
+.diagram text{font:13px system-ui,"Segoe UI",Arial,sans-serif;fill:var(--mut)}
+.diagram text.stark{fill:var(--ink);font-weight:600}
+.diagram .yta{fill:transparent;cursor:default;outline:none}       /* osynlig yta som fångar pekaren */
+.diagram .yta:hover,.diagram .yta:focus{fill:rgba(28,39,66,.06)}
+figcaption{font-size:14px;margin-top:8px}
+
+/* ---------- Tabeller och utfällbara datatabeller ---------- */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;font-weight:600;padding-bottom:6px}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:6px 8px;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{vertical-align:bottom}
+details{margin-top:10px;font-size:15px}
+summary{cursor:pointer;color:var(--acc)}
+
+/* ---------- Källista: utan punkter, med hängande indrag ---------- */
+.kallor{list-style:none;padding:0;margin:0;font-size:15px}
+.kallor li{padding-left:22px;text-indent:-22px;margin-bottom:12px;overflow-wrap:anywhere}
+
+/* ---------- Förklaringsruta som följer pekaren ---------- */
+#tip{position:absolute;max-width:min(280px,calc(100vw - 24px));background:#1c2742;color:#fff;font-size:14px;line-height:1.45;padding:8px 10px;border-radius:6px;z-index:30;display:none;pointer-events:none;white-space:pre-line}
+
+/* ---------- Sidfot, hörnknappar och teknikruta ---------- */
+footer{padding-top:10px;padding-bottom:70px;text-align:center;color:var(--mut);font-size:13px}
+.corner{position:fixed;bottom:14px;font:13px/1 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;opacity:.75;color:var(--ink);text-decoration:none;cursor:pointer}
+.corner:hover,.corner:focus-visible{opacity:1}
+.corner-left{left:14px}.corner-right{right:14px}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,15,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal-overlay.show{display:flex}
+.modal{position:relative;background:var(--card);border-radius:12px;max-width:630px;max-height:85vh;overflow:auto;padding:22px}
+.modal-close{position:absolute;top:8px;right:12px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--ink)}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tech-card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.tech-card h4{margin:0 0 4px}.tech-card p{margin:0}
+@media (max-width:560px){.tech-grid{grid-template-columns:1fr}}
+@media print{.corner,#tip{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Brödsmulor: väg tillbaka till startsidan för Öland och till kentlundgren.se -->
+<nav class="crumbs" aria-label="Brödsmulor">
+  <ol>
+    <li><a href="https://kentlundgren.se/">Kent Lundgren</a></li>
+    <li><a href="https://kentlundgren.github.io/Oland/">Öland</a></li>
+    <li aria-current="page">Kan Öland leva året runt?</li>
+  </ol>
+</nav>
+
+<main>
+  <h1>Kan Öland leva året runt?</h1>
+
+  <!-- Det korta svaret står först. Delarna nedanför visar vad det bygger på. -->
+  <div class="svar">
+    <p><strong>Inte på turismen så som den ser ut i dag.</strong> Nästan 85 procent av gästnätterna ligger i juni, juli och augusti.</p>
+    <p>Ön har ändå fått fler invånare på tio år, men hela ökningen finns i Mörbylånga. Borgholm har Sveriges högsta medelålder och tre gånger så många döda som födda. Turismen ger Borgholm ett överskott, men en stor del av skatten hamnar i andra kommuner.</p>
+  </div>
+
+  <p class="liten">Siffrorna är hämtade ur källorna längst ned. Summor, andelar och slutsatser är mina egna och inte kvalitetssäkrade. Kontrollera mot källan innan något återges.</p>
+
+  <!-- ==================== DEL 1: TURISM ==================== -->
+  <section aria-labelledby="turism">
+    <h2 id="turism">1. Räcker turismen hela året?</h2>
+    <p class="slutsats">Nej. Säsongen är kort, och kortare i Borgholm än i Mörbylånga.</p>
+
+    <div class="tal">
+      <div><b>1,44 miljoner</b>gästnätter på Öland 2025, 2,3 procent färre än 2024</div>
+      <div><b>85 %</b>av dem i juni–augusti. I hela landet är andelen 43 procent</div>
+      <div><b>1,4 %</b>av dem i januari–mars, november och december</div>
+    </div>
+
+    <p>En gästnatt är en person som övernattar en natt. Här räknas hotell, stugbyar, vandrarhem och camping (<a href="https://tillvaxtdata.tillvaxtverket.se/statistikportal#page=72b01aa0-1d4a-425c-8684-dbce0319b39e" target="_blank" rel="noopener">Tillväxtverket, 2026</a>). Nätter i eget fritidshus ingår inte. Juli ensam står för hälften av årets gästnätter, och ungefär åtta av tio nätter är på camping.</p>
+
+    <figure>
+      <p class="dtitel">Gästnätter per månad på Öland 2025</p>
+      <p class="dunder">Tusental gästnätter</p>
+      <div class="forklaring"><span style="--f:var(--borg)">Borgholm</span><span style="--f:var(--morb)">Mörbylånga</span></div>
+      <div class="diagram" id="d1"></div>
+      <figcaption>Källa: Tillväxtverket (2026).</figcaption>
+      <details><summary>Visa siffrorna som tabell</summary><div class="table-wrap" id="t1"></div></details>
+    </figure>
+
+    <p>Sommarens andel är 87 procent i Borgholm och 77 procent i Mörbylånga. Kalmar läns strategi för besöksnäringen har som första mål att antalet besökare ska öka från september till maj (<a href="https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf#page=16" target="_blank" rel="noopener">Region Kalmar län, 2021, s. 16</a>).</p>
+  </section>
+
+  <!-- ==================== DEL 2: HELÅRSBOENDE ==================== -->
+  <section aria-labelledby="boende">
+    <h2 id="boende">2. Bor det fler på ön året om?</h2>
+    <p class="slutsats">Ja i Mörbylånga, nej i Borgholm. Båda kommunerna är beroende av att folk flyttar in.</p>
+
+    <figure>
+      <p class="dtitel">Förändring av antalet invånare sedan 2015</p>
+      <p class="dunder">Antal personer, 31 december varje år</p>
+      <div class="forklaring"><span style="--f:var(--borg)">Borgholm</span><span style="--f:var(--morb)">Mörbylånga</span></div>
+      <div class="diagram" id="d2"></div>
+      <figcaption>Källor: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLK/" target="_blank" rel="noopener">SCB (2025)</a> för 2015–2024 och <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLKCKM/" target="_blank" rel="noopener">SCB (2026c)</a> för 2025.</figcaption>
+      <details><summary>Visa siffrorna som tabell</summary><div class="table-wrap" id="t2"></div></details>
+    </figure>
+
+    <p>I båda kommunerna dör fler än det föds. Mörbylånga växer för att inflyttningen är mycket större än underskottet. I Borgholm räcker inflyttningen nästan, men inte riktigt. År 2025 föddes 55 barn i Borgholm och 165 personer dog (SCB, 2026c).</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Två kommuner med olika utveckling</caption>
+        <thead><tr><th scope="col">Uppgift</th><th scope="col">Borgholm</th><th scope="col">Mörbylånga</th></tr></thead>
+        <tbody>
+          <tr><td>Invånare 2025</td><td>10 626</td><td>16 306</td></tr>
+          <tr><td>Förändring sedan 2015</td><td>−55</td><td>+1 637</td></tr>
+          <tr><td>Födda minus döda 2016–2025</td><td>−972</td><td>−250</td></tr>
+          <tr><td>Inflyttade minus utflyttade 2016–2025</td><td>+890</td><td>+1 858</td></tr>
+          <tr><td>Medelålder 2025 (riket 42,4 år)</td><td>53,3 år</td><td>46,4 år</td></tr>
+          <tr><td>Andel 20–39 år 2025 (riket 25,7 %)</td><td>14,0 %</td><td>17,1 %</td></tr>
+          <tr><td>Nybyggda bostäder 2016–2025</td><td>456</td><td>772</td></tr>
+          <tr><td>Fritidshus 2025</td><td>9 170</td><td>4 152</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="liten">Källor: SCB (2025) och SCB (2026c) för invånare, födda, döda och flyttningar, <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101B/BefolkningMedelAlder/" target="_blank" rel="noopener">SCB (2026b)</a> för medelålder, <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101A/BefolkningCKM/" target="_blank" rel="noopener">SCB (2026d)</a> för åldersandelar, <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0101__BO0101A/LghReHustypAr/" target="_blank" rel="noopener">SCB (2026f)</a> för bostäder och <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0104__BO0104H/BO0104T08/" target="_blank" rel="noopener">SCB (2026a)</a> för fritidshus. Fritidshusen är de som ägs av privatpersoner eller dödsbon. Från 2025 lägger SCB in små slumpmässiga avvikelser för att skydda enskilda personer (<a href="https://www.scb.se/FAQ-CKM" target="_blank" rel="noopener">SCB, 2026e</a>), så delarna går inte alltid jämnt ihop med totalen.</p>
+
+    <p>I Borgholm finns nästan lika många fritidshus som invånare. Bara var sjunde invånare är mellan 20 och 39 år, mot var fjärde i riket.</p>
+  </section>
+
+  <!-- ==================== DEL 3: KOMMUNERNAS EKONOMI ==================== -->
+  <section aria-labelledby="ekonomi">
+    <h2 id="ekonomi">3. Vad ger turismen kommunen?</h2>
+    <p class="slutsats">Ett överskott i Borgholm, men drygt fyra av tio skattekronor går till andra kommuner.</p>
+
+    <figure>
+      <p class="dtitel">Turismens effekt på Borgholms kommuns ekonomi 2023</p>
+      <p class="dunder">Miljoner kronor</p>
+      <div class="diagram" id="d3"></div>
+      <figcaption>Källa: <a href="https://visita.se/app/uploads/2025/12/Rapport_Nar-gasten-betalar-mer-an-notan_november2025.pdf#page=18" target="_blank" rel="noopener">Visita (2025, s. 18)</a>. Resultatet är beräknat på oavrundade tal och blir därför 39, inte 38.</figcaption>
+      <details><summary>Visa siffrorna som tabell</summary><div class="table-wrap" id="t3"></div></details>
+    </figure>
+
+    <p>Turismen gav 134 miljoner kronor i skatteintäkter. Av dem gick 58 miljoner till andra kommuner, eftersom den som arbetar i Borgholm betalar kommunalskatt där hen är skriven. Fler som bor på ön året om skulle alltså låta kommunen behålla mer av det turismen drar in. Här hänger del 2 och del 3 ihop.</p>
+    <p>Visita är branschorganisation för besöksnäringen och part i frågan. Kostnader för till exempel äldreomsorg och skola räknas inte som turismkostnader i beräkningen. Mörbylånga ingår inte bland de sex kommuner som Visita (2025) har undersökt.</p>
+  </section>
+
+  <!-- ==================== ÖPPNA FRÅGOR ==================== -->
+  <section aria-labelledby="oppet">
+    <h2 id="oppet">Det siffrorna inte svarar på</h2>
+    <ul>
+      <li>Vad turismen ger och kostar Mörbylånga kommun.</li>
+      <li>Hur många fritidshusägare som är på ön utanför sommaren, och vad de betyder för butiker och service.</li>
+      <li>Hur många av jobben på ön som är helårsjobb.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== KÄLLOR ====================
+       Harvardform, alfabetisk ordning, utan nummer. -->
+  <section aria-labelledby="kallor">
+    <h2 id="kallor">Källor</h2>
+    <ul class="kallor">
+      <li>Region Kalmar län (2021) <em>Besöksnäringsstrategi 2030: En året-runt-destination</em>. Tillgänglig på: <a href="https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf" target="_blank" rel="noopener">https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf</a> (Hämtad: 2026-12-18). <em>(Länets strategi för besöksnäringen. Belägger målet om fler besökare september till maj.)</em></li>
+      <li>SCB (2025) <em>Befolkningsstatistik per kvartal/halvår/helår efter region och kön. År 2000–2024</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLK/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLK/</a> (Hämtad: 2026-12-18). <em>(Folkmängd, födda, döda och flyttningar per kommun till och med 2024.)</em></li>
+      <li>SCB (2026a) <em>Antal fritidshus ägda av fysiska personer eller dödsbon efter region. År 1998–2025</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0104__BO0104H/BO0104T08/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0104__BO0104H/BO0104T08/</a> (Hämtad: 2026-12-18). <em>(Antalet fritidshus i Borgholm och Mörbylånga.)</em></li>
+      <li>SCB (2026b) <em>Befolkningens medelålder efter region och kön. År 1998–2025</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101B/BefolkningMedelAlder/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101B/BefolkningMedelAlder/</a> (Hämtad: 2026-12-18). <em>(Belägger att Borgholm har högst medelålder av alla kommuner 2025.)</em></li>
+      <li>SCB (2026c) <em>Befolkningsstatistik per kvartal/halvår/helår efter region och kön. År 2025–2026</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLKCKM/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLKCKM/</a> (Hämtad: 2026-12-18). <em>(Samma uppgifter som SCB (2025), för år 2025.)</em></li>
+      <li>SCB (2026d) <em>Folkmängden efter region, civilstånd, ålder och kön. År 2025</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101A/BefolkningCKM/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101A/BefolkningCKM/</a> (Hämtad: 2026-12-18). <em>(Underlag för andelen invånare mellan 20 och 39 år.)</em></li>
+      <li>SCB (2026e) <em>Frågor och svar om röjandeskyddet Cell Key Method (CKM)</em>. Tillgänglig på: <a href="https://www.scb.se/FAQ-CKM" target="_blank" rel="noopener">https://www.scb.se/FAQ-CKM</a> (Hämtad: 2026-12-18). <em>(Förklarar varför delsummor för 2025 kan skilja sig något från totalen.)</em></li>
+      <li>SCB (2026f) <em>Färdigställda lägenheter och rumsenheter i nybyggda hus efter region och hustyp. År 1938–2025</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0101__BO0101A/LghReHustypAr/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0101__BO0101A/LghReHustypAr/</a> (Hämtad: 2026-12-18). <em>(Nybyggda bostäder, flerbostadshus och småhus sammanlagda.)</em></li>
+      <li>Tillväxtverket (2026) <em>Statistikportalen: Inkvartering, gästnätter</em>. Uppdaterad 2026-11-26. Tillgänglig på: <a href="https://tillvaxtdata.tillvaxtverket.se/statistikportal#page=72b01aa0-1d4a-425c-8684-dbce0319b39e" target="_blank" rel="noopener">https://tillvaxtdata.tillvaxtverket.se/statistikportal#page=72b01aa0-1d4a-425c-8684-dbce0319b39e</a> (Hämtad: 2026-12-18). <em>(Officiell statistik över gästnätter per kommun och månad. Välj nivå Kommun och period 2025-01 till 2025-12 för att se samma siffror.)</em></li>
+      <li>Visita (2025) <em>När gästen betalar mer än notan: Turismens lokala effekter och alternativa finansieringsmodeller för att stärka kommuners arbete med en växande besöksnäring</em>. Tillgänglig på: <a href="https://visita.se/app/uploads/2025/12/Rapport_Nar-gasten-betalar-mer-an-notan_november2025.pdf" target="_blank" rel="noopener">https://visita.se/app/uploads/2025/12/Rapport_Nar-gasten-betalar-mer-an-notan_november2025.pdf</a> (Hämtad: 2026-12-18). <em>(Branschorganisationens beräkning av turismens skatteintäkter och kostnader i sex kommuner, däribland Borgholm.)</em></li>
+    </ul>
+  </section>
+</main>
+
+<footer><p>Version 1.1 · 2026-12-18 · Kent Lundgren</p></footer>
+
+<!-- Fasta knappar i hörnen: länk till koden och knapp till teknikrutan -->
+<a class="corner corner-left" href="https://github.com/kentlundgren/Oland/tree/main/levaaretrunt" target="_blank" rel="noopener">{ } GitHub</a>
+<button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+<!-- Teknikrutan är dold tills knappen trycks -->
+<div class="modal-overlay" id="techModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <button type="button" class="modal-close" id="techClose" aria-label="Stäng">×</button>
+    <h2 id="techTitle">Hur den här sidan är byggd</h2>
+    <h3>Tekniken</h3>
+    <div class="tech-grid">
+      <div class="tech-card"><h4>En fil</h4><p>HTML med inbäddad CSS och JavaScript, utan externa bibliotek.</p></div>
+      <div class="tech-card"><h4>Diagram</h4><p>Ritas som SVG av skriptet och anpassas till skärmens bredd. Peka, tryck eller tabba för exakta värden.</p></div>
+    </div>
+    <h3>Metoden</h3>
+    <div class="tech-grid">
+      <div class="tech-card"><h4>Gästnätter</h4><p>Avlästa per månad ur Tillväxtverkets statistikportal. Mörbylånga är Öland totalt minus Borgholm. Månaderna summerar till portalens årstotal.</p></div>
+      <div class="tech-card"><h4>Befolkning och bostäder</h4><p>Hämtade ur SCB:s statistikdatabas. Summor över tio år är egna beräkningar.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Förklaringsruta som visas vid diagrammen -->
+<div id="tip" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==================== 1. DATA ====================
+     Alla siffror som diagrammen och datatabellerna bygger på. */
+  var DATA={
+    // Gästnätter per månad 2025 (Tillväxtverket, 2026)
+    manader:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'],
+    gastBorg:[962,1443,3138,15131,67276,169913,559608,213585,41995,4001,1469,1288],
+    gastMorb:[1657,1959,2762,8518,34149,55754,155339,70226,21476,6253,2932,2823],
+    // Folkmängd 31 december (SCB, 2025 och 2026c)
+    ar:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
+    folkBorg:[10681,10930,10857,10873,10839,10836,10895,10857,10748,10666,10626],
+    folkMorb:[14669,14916,15000,15048,15249,15487,15722,15985,16144,16224,16306],
+    // Turismens effekt på Borgholm 2023, miljoner kronor (Visita, 2025, s. 18)
+    // typ: "summa" ritas från noll, "avdrag" ritas från föregående nivå och nedåt
+    ekonomi:[
+      {namn:'Skatte-\nintäkter',lang:'Skatteintäkter av turism',v:134,typ:'summa'},
+      {namn:'Till andra\nkommuner',lang:'Kommunalskatt som går till andra kommuner',v:-58,typ:'avdrag'},
+      {namn:'Kostnader',lang:'Turismrelaterade kostnader i kommunen',v:-38,typ:'avdrag'},
+      {namn:'Kvar till\nkommunen',lang:'Nettoeffekt för kommunen',v:39,typ:'summa'}
+    ]
+  };
+
+  /* ==================== 2. HJÄLPFUNKTIONER ==================== */
+
+  // Skriver tal på svenska: mellanrum mellan tusental och riktigt minustecken
+  function tal(n){return Math.abs(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0').replace(/^/,n<0?'\u2212':'');}
+  // Samma sak, men med plustecken framför positiva tal
+  function medTecken(n){return (n>0?'+':'')+tal(n);}
+
+  // Skapar ett SVG-element med attribut och lägger det i "mamma"
+  function el(mamma,namn,attr,text){
+    var e=document.createElementNS('http://www.w3.org/2000/svg',namn);
+    for(var k in attr)e.setAttribute(k,attr[k]);
+    if(text!==undefined)e.textContent=text;
+    mamma.appendChild(e);
+    return e;
+  }
+
+  // Tömmer diagramrutan och skapar en ny SVG som är lika bred som rutan.
+  // Då behåller texten sin storlek även på mobilen.
+  function nySvg(id,hojd,beskrivning){
+    var ruta=document.getElementById(id),bredd=Math.max(280,ruta.clientWidth);
+    ruta.textContent='';
+    var s=el(ruta,'svg',{viewBox:'0 0 '+bredd+' '+hojd,role:'group','aria-label':beskrivning});
+    return {s:s,b:bredd,h:hojd};
+  }
+
+  // Stapel med rundade hörn upptill och rak botten
+  function stapel(s,x,y,b,h,farg){
+    var r=Math.min(4,h,b/2);
+    el(s,'path',{d:'M'+x+','+(y+h)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+b-r)+'Q'+(x+b)+','+y+' '+(x+b)+','+(y+r)+'V'+(y+h)+'Z',fill:farg});
+  }
+
+  // Text på en eller flera rader (radbryt med \n)
+  function rader(s,x,y,text,klass){
+    text.split('\n').forEach(function(t,i){el(s,'text',{x:x,y:y+i*16,'text-anchor':'middle','class':klass||''},t);});
+  }
+
+  // Osynlig yta ovanpå en stapel eller ett år. Den visar förklaringsrutan
+  // vid pekning, tryck och tangentbordsfokus.
+  function yta(s,x,y,b,h,text){
+    var r=el(s,'rect',{x:x,y:y,width:b,height:h,'class':'yta',tabindex:0,role:'img','aria-label':text.replace(/\n/g,', ')});
+    r.addEventListener('mouseenter',function(){visaTip(r,text);});
+    r.addEventListener('focus',function(){visaTip(r,text);});
+    r.addEventListener('click',function(e){e.stopPropagation();visaTip(r,text);});
+    r.addEventListener('mouseleave',doljTip);
+    r.addEventListener('blur',doljTip);
+  }
+
+  // Förklaringsrutan placeras över ytan och hålls innanför skärmens kanter
+  var tip=document.getElementById('tip');
+  function visaTip(mal,text){
+    tip.textContent=text;tip.style.display='block';
+    var r=mal.getBoundingClientRect(),w=tip.offsetWidth,max=document.documentElement.clientWidth-w-12;
+    tip.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,max))+window.scrollX+'px';
+    tip.style.top=Math.max(8,r.top-tip.offsetHeight-6)+window.scrollY+'px';
+  }
+  function doljTip(){tip.style.display='none';}
+  document.addEventListener('click',doljTip);
+
+  // Bygger en tabell av rubriker och rader och lägger den i rutan "id"
+  function tabell(id,rubriker,rader){
+    var t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody();
+    rubriker.forEach(function(x){var c=document.createElement('th');c.scope='col';c.textContent=x;h.appendChild(c);});
+    rader.forEach(function(rad){var r=b.insertRow();rad.forEach(function(x){r.insertCell().textContent=x;});});
+    document.getElementById(id).appendChild(t);
+  }
+
+  /* ==================== 3. DIAGRAM ==================== */
+
+  // Diagram 1: staplade staplar, en per månad. Borgholm underst, Mörbylånga överst.
+  function diagram1(){
+    var d=nySvg('d1',300,'Stapeldiagram över gästnätter per månad'),s=d.s;
+    var v=38,topp=22,botten=d.h-26,maxv=800000;               // marginaler och axelns högsta värde
+    var y=function(n){return botten-(botten-topp)*n/maxv;};    // räknar om värde till höjd på skärmen
+    [0,200000,400000,600000,800000].forEach(function(n){       // vågräta stödlinjer med värden
+      el(s,'line',{x1:v,x2:d.b,y1:y(n),y2:y(n),stroke:n?'#e8ebf0':'#aab1be'});
+      el(s,'text',{x:v-8,y:y(n)+4,'text-anchor':'end'},n/1000);
+    });
+    var steg=(d.b-v)/12,b=Math.min(34,steg*0.66);              // plats per månad och stapelns bredd
+    DATA.manader.forEach(function(m,i){
+      var a=DATA.gastBorg[i],c=DATA.gastMorb[i],x=v+steg*i+(steg-b)/2,sum=a+c;
+      var ha=y(0)-y(a),hc=y(0)-y(c);
+      // 2 pixlars mellanrum skiljer kommunerna åt när staplarna är höga nog
+      var glipa=hc>6?2:0;
+      if(glipa)el(s,'rect',{x:x,y:y(a),width:b,height:ha,fill:'var(--borg)'});
+      else el(s,'rect',{x:x,y:y(a),width:b,height:Math.max(ha,.5),fill:'var(--borg)'});
+      stapel(s,x,y(sum),b,Math.max(hc-glipa,.5),'var(--morb)');
+      if(m==='Jul')el(s,'text',{x:x+b/2,y:y(sum)-7,'text-anchor':'middle','class':'stark'},Math.round(sum/1000));
+      // På smala skärmar visas bara månadens första bokstav
+      el(s,'text',{x:x+b/2,y:d.h-8,'text-anchor':'middle'},steg<32?m[0]:m);
+      yta(s,v+steg*i,topp,steg,botten-topp,m+' 2025\nBorgholm: '+tal(a)+'\nMörbylånga: '+tal(c)+'\nÖland: '+tal(sum));
+    });
+  }
+
+  // Diagram 2: två linjer som visar förändringen sedan 2015
+  function diagram2(){
+    var d=nySvg('d2',290,'Linjediagram över förändringen av antalet invånare sedan 2015'),s=d.s;
+    var v=52,hoger=62,topp=14,botten=d.h-28,min=-250,max=1750;
+    var y=function(n){return botten-(botten-topp)*(n-min)/(max-min);};
+    var steg=(d.b-v-hoger)/(DATA.ar.length-1),x=function(i){return v+steg*i;};
+    [0,500,1000,1500].forEach(function(n){
+      el(s,'line',{x1:v,x2:d.b-hoger,y1:y(n),y2:y(n),stroke:n?'#e8ebf0':'#aab1be'});
+      el(s,'text',{x:v-8,y:y(n)+4,'text-anchor':'end'},medTecken(n));
+    });
+    DATA.ar.forEach(function(a,i){                             // vartannat år skrivs ut på axeln
+      if(i%2===0)el(s,'text',{x:x(i),y:d.h-6,'text-anchor':'middle'},a);
+    });
+    [[DATA.folkBorg,'--borg'],[DATA.folkMorb,'--morb']].forEach(function(par){
+      var diff=par[0].map(function(n){return n-par[0][0];}),sist=diff.length-1;
+      el(s,'polyline',{points:diff.map(function(n,i){return x(i)+','+y(n);}).join(' '),fill:'none',stroke:'var('+par[1]+')','stroke-width':2.5,'stroke-linejoin':'round'});
+      el(s,'circle',{cx:x(sist),cy:y(diff[sist]),r:5,fill:'var('+par[1]+')',stroke:'#fff','stroke-width':2});
+      el(s,'text',{x:x(sist)+10,y:y(diff[sist])+4,'class':'stark'},medTecken(diff[sist]));
+    });
+    DATA.ar.forEach(function(a,i){
+      var kant=i===0?0:steg/2,slut=i===DATA.ar.length-1?0:steg/2;
+      yta(s,x(i)-kant,topp,kant+slut||1,botten-topp,a+'\nBorgholm: '+tal(DATA.folkBorg[i])+' ('+medTecken(DATA.folkBorg[i]-DATA.folkBorg[0])+')\nMörbylånga: '+tal(DATA.folkMorb[i])+' ('+medTecken(DATA.folkMorb[i]-DATA.folkMorb[0])+')');
+    });
+  }
+
+  // Diagram 3: trappa från skatteintäkter till det som är kvar
+  function diagram3(){
+    var d=nySvg('d3',290,'Trappdiagram från skatteintäkter till nettoeffekt för Borgholm'),s=d.s;
+    var topp=26,botten=d.h-46,maxv=140,niva=0;
+    var y=function(n){return botten-(botten-topp)*n/maxv;};
+    var steg=d.b/4,b=Math.min(96,steg*0.62);
+    el(s,'line',{x1:0,x2:d.b,y1:y(0),y2:y(0),stroke:'#aab1be'});
+    DATA.ekonomi.forEach(function(p,i){
+      var x=steg*i+(steg-b)/2,ov,ned;
+      if(p.typ==='summa'){ov=p.v;ned=0;niva=p.v;}              // hel stapel från noll
+      else{ov=niva;ned=niva+p.v;niva=ned;}                      // avdrag hänger från förra nivån
+      stapel(s,x,y(ov),b,y(ned)-y(ov),p.typ==='summa'?'var(--borg)':'var(--avdrag)');
+      // Tunn linje som för ögat vidare till nästa stapel
+      if(i<3)el(s,'line',{x1:x+b,x2:x+steg,y1:y(niva),y2:y(niva),stroke:'#aab1be','stroke-dasharray':'3 3'});
+      el(s,'text',{x:x+b/2,y:y(ov)-8,'text-anchor':'middle','class':'stark'},p.typ==='summa'?tal(p.v):medTecken(p.v));
+      rader(s,x+b/2,d.h-26,p.namn);
+      yta(s,steg*i,topp-18,steg,botten-topp+18,p.lang+'\n'+tal(p.v)+' miljoner kronor');
+    });
+  }
+
+  function ritaAlla(){doljTip();diagram1();diagram2();diagram3();}
+
+  /* ==================== 4. START ==================== */
+  ritaAlla();
+
+  // Rita om när fönstrets bredd ändras, men vänta tills ändringen är klar
+  var vantar,senasteBredd=window.innerWidth;
+  window.addEventListener('resize',function(){
+    if(window.innerWidth===senasteBredd)return;                // höjdändringar på mobilen ignoreras
+    senasteBredd=window.innerWidth;clearTimeout(vantar);vantar=setTimeout(ritaAlla,150);
+  });
+
+  // Datatabeller under diagrammen
+  var summa=function(l){return l.reduce(function(a,b){return a+b;},0);};
+  tabell('t1',['Månad 2025','Borgholm','Mörbylånga','Öland'],
+    DATA.manader.map(function(m,i){return [m,tal(DATA.gastBorg[i]),tal(DATA.gastMorb[i]),tal(DATA.gastBorg[i]+DATA.gastMorb[i])];})
+    .concat([['Hela året',tal(summa(DATA.gastBorg)),tal(summa(DATA.gastMorb)),tal(summa(DATA.gastBorg)+summa(DATA.gastMorb))]]));
+  tabell('t2',['År','Borgholm','Mörbylånga','Öland'],
+    DATA.ar.map(function(a,i){return [a,tal(DATA.folkBorg[i]),tal(DATA.folkMorb[i]),tal(DATA.folkBorg[i]+DATA.folkMorb[i])];}));
+  tabell('t3',['Post','Miljoner kronor'],DATA.ekonomi.map(function(p){return [p.lang,tal(p.v)];}));
+
+  /* ==================== 5. TEKNIKRUTAN ====================
+     Öppnas med knappen och stängs med krysset, Esc eller ett klick utanför rutan. */
+  var modal=document.getElementById('techModal'),oppna=document.getElementById('techBtn'),stang=document.getElementById('techClose');
+  function setModal(pa){modal.classList.toggle('show',pa);(pa?stang:oppna).focus();}
+  oppna.addEventListener('click',function(){setModal(true);});
+  stang.addEventListener('click',function(){setModal(false);});
+  modal.addEventListener('click',function(e){if(e.target===modal)setModal(false);});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    doljTip();
+    if(modal.classList.contains('show'))setModal(false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,16 +2,22 @@
 
 Live: <https://kentlundgren.github.io/Oland/>
 
-Version 1.2 · 2026-12-18 · Kent Lundgren
+Version 2.0 · 2026-12-18 · Kent Lundgren
 
-Om Öland och frågan hur ön kan leva året runt: turism, helårsboende och kommunernas ekonomi. Siffrorna kommer från de källor som anges i varje dokument. Egna summeringar är inte kvalitetssäkrade, så kontrollera mot källan före återanvändning.
+Samlar underprojekt om Öland, ett i varje undermapp. Siffrorna kommer från de källor som anges i varje dokument. Egna summeringar är inte kvalitetssäkrade, så kontrollera mot källan före återanvändning.
 
-## Innehåll
+## Underprojekt
+
+| Undermapp | Live | Beskrivning |
+|---|---|---|
+| [levaaretrunt/](./levaaretrunt/) | [Kan Öland leva året runt?](https://kentlundgren.github.io/Oland/levaaretrunt/) | Turism, helårsboende och kommunernas ekonomi |
+
+## Filer i roten
 
 | Fil | Beskrivning |
 |---|---|
-| [index.html](./index.html) | Kan Öland leva året runt? Tre delar med diagram: turism, helårsboende och kommunernas ekonomi |
-| [CLAUDE.md](./CLAUDE.md) | Arbetsregler: inriktning, begrepp, källor och kontrollerade siffror |
+| [index.html](./index.html) | Startsida med länkar till underprojekten |
+| [CLAUDE.md](./CLAUDE.md) | Arbetsregler för hela mappen |
 | [AGENTS.md](./AGENTS.md) | Vägvisare till CLAUDE.md för andra AI-verktyg |
 
 ## Tre ställen för Öland
