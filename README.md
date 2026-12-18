@@ -1,15 +1,15 @@
 # Oland
 
-Version 1.0 · 2026-12-18 · Kent Lundgren
+Version 1.1 · 2026-12-18 · Kent Lundgren
 
-Material om Öland, en ö i Sverige.
+Om Öland och frågan hur ön kan leva året runt: turism, helårsboende och kommunernas ekonomi. Siffrorna kommer från de källor som anges i varje dokument. Egna summeringar är inte kvalitetssäkrade, så kontrollera mot källan före återanvändning.
 
 ## Innehåll
 
 | Fil | Beskrivning |
 |---|---|
 | [index.html](./index.html) | Startsida, ännu tom |
-| [CLAUDE.md](./CLAUDE.md) | Arbetsregler för mappen |
+| [CLAUDE.md](./CLAUDE.md) | Arbetsregler: inriktning, begrepp, källor och kontrollerade siffror |
 | [AGENTS.md](./AGENTS.md) | Vägvisare till CLAUDE.md för andra AI-verktyg |
 
 ## Tre ställen för Öland
