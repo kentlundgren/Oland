@@ -1,6 +1,6 @@
 # CLAUDE.md – Oland
 
-Version 1.2 · 2026-12-18 · Kent Lundgren
+Version 1.3 · 2026-12-18 · Kent Lundgren
 
 Arbetsregler för mappen och repot Oland: turism, helårsboende och kommunernas ekonomi på Öland. Den här filen är originalet. Gör ändringar här och höj versionsnumret.
 
@@ -66,6 +66,7 @@ Utgångspunkten är ett Facebookinlägg av Marcus Carlsson, 2026-12-16 (skärmbi
 
 - Svenska, med förkortningar förklarade första gången.
 - Källor i Harvardform enligt skillen `kent-referens` (i Claude Code: `kent-referens-skill`).
+- Förslag på svar till andras inlägg följer skillen `kent-respons`. Svaret i chatten börjar alltid med att återge inlägget: källa med länk och innehållet punkt för punkt. Därefter kommer flera olika förslag.
 - Ange att egna summeringar är egna beräkningar och inte kvalitetssäkrade.
 - Hitta inte på siffror eller källor. Saknas en uppgift, skriv det.
 
