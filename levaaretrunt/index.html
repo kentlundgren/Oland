@@ -6,7 +6,7 @@
   SÅ ÄR FILEN UPPBYGGD
     1. <style>   Utseende: färger, sidram, rutor, diagram, tabeller, källista och teknikruta.
     2. <body>    Brödsmulor, kort svar, tre delar (turism, helårsboende, kommunernas ekonomi),
-                 öppna frågor, källor, sidfot, GitHub-länk och teknikruta.
+                 öppna frågor, inlägget som väckte frågan, källor, sidfot, GitHub-länk och teknikruta.
     3. <script>  Data, hjälpfunktioner, tre diagram, tabeller, förklaringsruta och teknikruta.
 
   NÄR SIFFROR UPPDATERAS
@@ -17,6 +17,7 @@
   UPPDATERING 2026-12-18: första versionen. Version 1.0.
   UPPDATERING 2026-12-18: flyttad från repots rot till undermappen levaaretrunt. Version 1.1.
   UPPDATERING 2026-12-18: delningsbild (og-bild.png) och Open Graph-taggar tillagda. Version 1.2.
+  UPPDATERING 2026-12-18: Marcus Carlssons inlägg som källa, med inbäddning från Facebook. Version 1.3.
 -->
 <html lang="sv">
 <head>
@@ -100,6 +101,12 @@ th:first-child,td:first-child{text-align:left}
 thead th{vertical-align:bottom}
 details{margin-top:10px;font-size:15px}
 summary{cursor:pointer;color:var(--acc)}
+
+/* ---------- Inbäddat Facebookinlägg ---------- */
+.inlagg{margin-top:14px}
+.inlagg iframe{display:block;width:100%;max-width:500px;height:812px;border:0}
+.knapp{font:inherit;font-size:15px;color:#fff;background:var(--acc);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+.knapp:hover{filter:brightness(1.1)}
 
 /* ---------- Källista: utan punkter, med hängande indrag ---------- */
 .kallor{list-style:none;padding:0;margin:0;font-size:15px}
@@ -235,11 +242,24 @@ footer{padding-top:10px;padding-bottom:70px;text-align:center;color:var(--mut);f
     </ul>
   </section>
 
+  <!-- ==================== INLÄGGET SOM VÄCKTE FRÅGAN ====================
+       Inlägget hämtas från Facebook först när besökaren trycker på knappen.
+       Då får Facebook ingen information om dem som bara läser sidan. -->
+  <section aria-labelledby="inlagget">
+    <h2 id="inlagget">Inlägget som väckte frågan</h2>
+    <p>Den här sidan började med ett inlägg av Marcus Carlsson, hotelldelägare och tidigare tillförordnad turistchef på Öland (<a href="https://www.facebook.com/marcus.carlsson17/posts/pfbid02q9Wz7FaWqEuyBa56GAx8DED3cWfpf9qt3NvQjYmsGEPxkkkCiLKPMh1UCg7ZPdwLl" target="_blank" rel="noopener">Carlsson, 2026</a>). Han vill se en mätbar plan för hela året, med 100 000 fler gästnätter utanför sommaren till 2030. Han anger 1,48 miljoner gästnätter om året, vilket stämmer med 2024. Gästnätterna på den här sidan gäller 2025.</p>
+    <div class="inlagg" id="inlaggRuta">
+      <button type="button" class="knapp" id="inlaggBtn">Visa inlägget från Facebook</button>
+      <p class="liten">När du trycker hämtas inlägget från Facebook, som då kan använda kakor.</p>
+    </div>
+  </section>
+
   <!-- ==================== KÄLLOR ====================
        Harvardform, alfabetisk ordning, utan nummer. -->
   <section aria-labelledby="kallor">
     <h2 id="kallor">Källor</h2>
     <ul class="kallor">
+      <li>Carlsson, M. (2026) <em>Öland behöver mer än en ny turistchef. Vi behöver en helårsplan som går att mäta</em>. Facebook, 16 december. Tillgänglig på: <a href="https://www.facebook.com/marcus.carlsson17/posts/pfbid02q9Wz7FaWqEuyBa56GAx8DED3cWfpf9qt3NvQjYmsGEPxkkkCiLKPMh1UCg7ZPdwLl" target="_blank" rel="noopener">https://www.facebook.com/marcus.carlsson17/posts/pfbid02q9Wz7FaWqEuyBa56GAx8DED3cWfpf9qt3NvQjYmsGEPxkkkCiLKPMh1UCg7ZPdwLl</a> (Hämtad: 2026-12-18). <em>(Debattinlägget som väckte sidans fråga. Grundkällorna till siffrorna är SCB, Tillväxtverket och Visita.)</em></li>
       <li>Region Kalmar län (2021) <em>Besöksnäringsstrategi 2030: En året-runt-destination</em>. Tillgänglig på: <a href="https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf" target="_blank" rel="noopener">https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf</a> (Hämtad: 2026-12-18). <em>(Länets strategi för besöksnäringen. Belägger målet om fler besökare september till maj.)</em></li>
       <li>SCB (2025) <em>Befolkningsstatistik per kvartal/halvår/helår efter region och kön. År 2000–2024</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLK/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefforandrKvRLK/</a> (Hämtad: 2026-12-18). <em>(Folkmängd, födda, döda och flyttningar per kommun till och med 2024.)</em></li>
       <li>SCB (2026a) <em>Antal fritidshus ägda av fysiska personer eller dödsbon efter region. År 1998–2025</em>. Statistikdatabasen. Tillgänglig på: <a href="https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0104__BO0104H/BO0104T08/" target="_blank" rel="noopener">https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0104__BO0104H/BO0104T08/</a> (Hämtad: 2026-12-18). <em>(Antalet fritidshus i Borgholm och Mörbylånga.)</em></li>
@@ -254,7 +274,7 @@ footer{padding-top:10px;padding-bottom:70px;text-align:center;color:var(--mut);f
   </section>
 </main>
 
-<footer><p>Version 1.2 · 2026-12-18 · Kent Lundgren</p></footer>
+<footer><p>Version 1.3 · 2026-12-18 · Kent Lundgren</p></footer>
 
 <!-- Fasta knappar i hörnen: länk till koden och knapp till teknikrutan -->
 <a class="corner corner-left" href="https://github.com/kentlundgren/Oland/tree/main/levaaretrunt" target="_blank" rel="noopener">{ } GitHub</a>
@@ -268,6 +288,7 @@ footer{padding-top:10px;padding-bottom:70px;text-align:center;color:var(--mut);f
     <h3>Tekniken</h3>
     <div class="tech-grid">
       <div class="tech-card"><h4>En fil</h4><p>HTML med inbäddad CSS och JavaScript, utan externa bibliotek.</p></div>
+      <div class="tech-card"><h4>Inlägget</h4><p>Facebooks egen inbäddning. Den hämtas först när besökaren trycker på knappen.</p></div>
       <div class="tech-card"><h4>Diagram</h4><p>Ritas som SVG av skriptet och anpassas till skärmens bredd. Peka, tryck eller tabba för exakta värden.</p></div>
     </div>
     <h3>Metoden</h3>
@@ -465,7 +486,21 @@ footer{padding-top:10px;padding-bottom:70px;text-align:center;color:var(--mut);f
     DATA.ar.map(function(a,i){return [a,tal(DATA.folkBorg[i]),tal(DATA.folkMorb[i]),tal(DATA.folkBorg[i]+DATA.folkMorb[i])];}));
   tabell('t3',['Post','Miljoner kronor'],DATA.ekonomi.map(function(p){return [p.lang,tal(p.v)];}));
 
-  /* ==================== 5. TEKNIKRUTAN ====================
+  /* ==================== 5. FACEBOOKINLÄGGET ====================
+     Knappen byts ut mot en iframe med Facebooks officiella inbäddning. */
+  document.getElementById('inlaggBtn').addEventListener('click',function(){
+    var ruta=document.getElementById('inlaggRuta'),ram=document.createElement('iframe');
+    var inlagg='https://www.facebook.com/marcus.carlsson17/posts/pfbid02q9Wz7FaWqEuyBa56GAx8DED3cWfpf9qt3NvQjYmsGEPxkkkCiLKPMh1UCg7ZPdwLl';
+    // Facebook vill ha bredden i adressen: högst 500 pixlar, smalare på mobilen
+    var bredd=Math.round(Math.min(500,ruta.clientWidth));
+    ram.src='https://www.facebook.com/plugins/post.php?href='+encodeURIComponent(inlagg)+'&show_text=true&width='+bredd;
+    ram.title='Facebookinlägg av Marcus Carlsson, 16 december 2026';
+    ram.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    ram.allowFullscreen=true;
+    ruta.textContent='';ruta.appendChild(ram);ram.focus();
+  });
+
+  /* ==================== 6. TEKNIKRUTAN ====================
      Öppnas med knappen och stängs med krysset, Esc eller ett klick utanför rutan. */
   var modal=document.getElementById('techModal'),oppna=document.getElementById('techBtn'),stang=document.getElementById('techClose');
   function setModal(pa){modal.classList.toggle('show',pa);(pa?stang:oppna).focus();}
