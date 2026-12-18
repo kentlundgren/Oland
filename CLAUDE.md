@@ -1,6 +1,6 @@
 # CLAUDE.md – Oland
 
-Version 2.0 · 2026-12-18 · Kent Lundgren
+Version 2.1 · 2026-12-18 · Kent Lundgren
 
 Arbetsregler för mappen och repot Oland, som samlar flera underprojekt om Öland. Den här filen är originalet. Gör ändringar här och höj versionsnumret.
 
@@ -26,7 +26,7 @@ Varje underprojekt ligger i en egen undermapp med `index.html`, `README.md`, `CL
 
 - Svenska, med förkortningar förklarade första gången.
 - Källor i Harvardform enligt skillen `kent-referens` (i Claude Code: `kent-referens-skill`).
-- Förslag på svar till andras inlägg följer skillen `kent-respons`. Svaret i chatten börjar alltid med att återge inlägget: källa med länk och innehållet punkt för punkt. Därefter kommer flera olika förslag.
+- Förslag på svar till andras inlägg följer skillen `kent-respons`. Svaret i chatten börjar alltid med att återge inlägget: den direkta länken till inlägget allra först, sedan källan och innehållet punkt för punkt. Saknas länken, fråga efter den. Därefter kommer flera olika förslag.
 - Ange att egna summeringar är egna beräkningar och inte kvalitetssäkrade.
 - Hitta inte på siffror eller källor. Saknas en uppgift, skriv det.
 

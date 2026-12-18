@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Källfil till og-bild.png, bilden som visas när sidan delas på Facebook, LinkedIn med flera.
+
+  IDÉN: årets tolv månader är staplar. Juli är en fyr som lyser över ett mörkt år.
+  Staplarnas höjd följer gästnätterna på Öland 2025 (Tillväxtverket, 2026).
+  Fyrens topp, strålkastarna, stjärnorna och kvarnen är dekoration.
+
+  SÅ GÖRS PNG-FILEN: öppna filen i webbläsaren med fönstret 1200 x 630 pixlar
+  och spara en skärmbild som og-bild.png.
+
+  Version 1.0 · 2026-12-18 · Kent Lundgren
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Källfil till og-bild</title>
+<style>
+html,body{margin:0;background:#0b1730}
+svg{display:block;width:1200px;height:630px}
+text{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+</style>
+</head>
+<body>
+<svg id="bild" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kan Öland leva året runt? Staplar för årets månader där juli är en fyr.">
+  <defs>
+    <!-- Himlen: natt upptill, skymning vid horisonten -->
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1730"/><stop offset=".6" stop-color="#1b3560"/><stop offset="1" stop-color="#5a5f86"/>
+    </linearGradient>
+    <!-- Fyrens strålar: starka vid lampan, tonar ut mot kanterna -->
+    <radialGradient id="strale" gradientUnits="userSpaceOnUse" cx="645" cy="141" r="640">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".2"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sken"><stop offset="0" stop-color="#fff3cf"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <!-- Tornets rundning: ljus mitt och skugga på sidorna -->
+    <linearGradient id="torn" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#c9cfdb"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#aab3c4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#himmel)"/>
+  <g id="stjarnor" fill="#fff"></g>
+  <path d="M645 141L0 20V262Z M645 141L1200 20V262Z" fill="url(#strale)"/>
+
+  <!-- Kvarnen: en mörk siluett över höstmånaderna -->
+  <g fill="#0e1c38" stroke="#0e1c38" stroke-linecap="round">
+    <path d="M1031 520L1037 462H1067L1073 520Z M1034 464L1052 444L1070 464Z"/>
+    <g stroke-width="5"><path d="M1052 464L1018 430M1052 464L1086 498M1052 464L1086 430M1052 464L1018 498"/></g>
+  </g>
+
+  <g id="staplar"></g>
+
+  <!-- Marken -->
+  <rect y="520" width="1200" height="110" fill="#0a1428"/>
+  <g id="manader" text-anchor="middle" font-size="22" font-weight="600"></g>
+
+  <!-- Rubriken -->
+  <g fill="#fff" font-size="88" font-weight="800" letter-spacing="-2.5">
+    <text x="56" y="122">Kan Öland</text><text x="56" y="214">leva året</text><text x="56" y="306">runt?</text>
+  </g>
+
+  <!-- Nyckeltalet -->
+  <text x="744" y="262" fill="#ffd98a" font-size="104" font-weight="800" letter-spacing="-3">85 %</text>
+  <g fill="#fff" font-size="27" font-weight="500"><text x="748" y="304">av gästnätterna ligger</text><text x="748" y="338">i juni, juli och augusti</text></g>
+
+  <text x="56" y="606" fill="#aeb9d0" font-size="19">Gästnätter per månad 2025. Källa: Tillväxtverket (2026)</text>
+  <text x="1144" y="606" fill="#fff" font-size="19" font-weight="600" text-anchor="end">Kent Lundgren</text>
+</svg>
+
+<script>
+// Gästnätter på Öland per månad 2025, Borgholm och Mörbylånga tillsammans
+var GAST=[2619,3402,5900,23649,101425,225667,714947,283811,63471,10254,4401,4111];
+var NAMN=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+var MARK=520, HOGST=400, STEG=90, VANSTER=60, BREDD=62;   // mått i pixlar
+
+// Lägger till ett SVG-element i gruppen med angivet id
+function el(id,namn,attr,text){
+  var e=document.createElementNS('http://www.w3.org/2000/svg',namn);
+  for(var k in attr)e.setAttribute(k,attr[k]);
+  if(text)e.textContent=text;
+  document.getElementById(id).appendChild(e);
+}
+
+GAST.forEach(function(n,i){
+  var h=HOGST*n/GAST[6],x=VANSTER+STEG*i+(STEG-BREDD)/2,y=MARK-h,m=x+BREDD/2,sommar=i>4&&i<8;
+  el('manader','text',{x:m,y:552,fill:sommar?'#ffd98a':'#aeb9d0'},NAMN[i]);
+
+  if(i===6){                                               // juli ritas som en fyr
+    el('staplar','path',{d:'M'+x+' '+MARK+'L'+(x+9)+' '+(y+46)+'H'+(x+BREDD-9)+'L'+(x+BREDD)+' '+MARK+'Z',fill:'url(#torn)'});
+    el('staplar','path',{d:'M'+(x+6.2)+' '+(y+150)+'L'+(x+4.2)+' '+(y+225)+'H'+(x+BREDD-4.2)+'L'+(x+BREDD-6.2)+' '+(y+150)+'Z',fill:'#16223d'});
+    el('staplar','rect',{x:x+3,y:y+38,width:BREDD-6,height:8,fill:'#c9cfdb'});          // balkongen
+    el('staplar','circle',{cx:m,cy:y+21,r:70,fill:'url(#sken)'});                       // skenet
+    el('staplar','rect',{x:m-14,y:y+12,width:28,height:26,fill:'#fff3cf'});             // lampan
+    el('staplar','path',{d:'M'+(m-19)+' '+(y+12)+'L'+m+' '+y+'L'+(m+19)+' '+(y+12)+'Z',fill:'#16223d'}); // taket
+    return;
+  }
+  // Övriga månader: varma staplar på sommaren, kalla resten av året
+  el('staplar','rect',{x:x,y:y,width:BREDD,height:h,fill:sommar?'#f2a53c':'#7f9ccc'});
+  // Tända fönster i de staplar som är höga nog
+  for(var r=y+14;r+16<MARK-8;r+=30)[12,38].forEach(function(dx){
+    el('staplar','rect',{x:x+dx,y:r,width:12,height:15,fill:sommar?'#fff0c4':'#c7d6f2'});
+  });
+});
+
+// Stjärnor på fasta platser, så att bilden blir likadan varje gång
+for(var s=7,i=0;i<45;i++){
+  s=(s*16807)%2147483647;var a=s%1200;s=(s*16807)%2147483647;var b=s%170;
+  el('stjarnor','circle',{cx:a,cy:b,r:i%6?1:1.8,opacity:i%3?.45:.8});
+}
+</script>
+</body>
+</html>

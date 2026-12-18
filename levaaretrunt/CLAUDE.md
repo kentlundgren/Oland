@@ -1,6 +1,6 @@
 # CLAUDE.md – levaaretrunt
 
-Version 1.0 · 2026-12-18 · Kent Lundgren
+Version 1.2 · 2026-12-18 · Kent Lundgren
 
 Arbetsregler för underprojektet *Kan Öland leva året runt?*. Reglerna för hela mappen står i [CLAUDE.md](../CLAUDE.md) i roten och gäller också här. Läs den först.
 
@@ -36,7 +36,7 @@ Kontrollerade 2026-12-18.
 
 ## Siffror att utgå från
 
-Utgångspunkten är ett Facebookinlägg av Marcus Carlsson, 2026-12-16 (skärmbilden `Marcus_Carlsson_261216.jpg` ligger bara i den lokala undermappen). Inlägget är en debattext av en företagare på ön, inte en grundkälla. Hänvisa till grundkällan.
+Utgångspunkten är [ett Facebookinlägg av Marcus Carlsson, 2026-12-16](https://www.facebook.com/marcus.carlsson17/posts/pfbid02q9Wz7FaWqEuyBa56GAx8DED3cWfpf9qt3NvQjYmsGEPxkkkCiLKPMh1UCg7ZPdwLl) (skärmbilden `Marcus_Carlsson_261216.jpg` ligger bara i den lokala undermappen). Inlägget är en debattext av en företagare på ön, inte en grundkälla. Hänvisa till grundkällan.
 
 | Uppgift i inlägget | Läge |
 |---|---|
@@ -57,4 +57,4 @@ Utgångspunkten är ett Facebookinlägg av Marcus Carlsson, 2026-12-16 (skärmbi
 
 ## När siffror ändras
 
-Ändra i objektet DATA i `index.html` och i löptexten, nyckeltalen och jämförelsetabellen på samma gång.
+Ändra i objektet DATA i `index.html` och i löptexten, nyckeltalen och jämförelsetabellen på samma gång. Ändras gästnätterna eller andelen 85 %: ändra också i `og-bild.html` och spara en ny `og-bild.png`.
