@@ -1,6 +1,6 @@
 # CLAUDE.md – Oland
 
-Version 1.1 · 2026-12-18 · Kent Lundgren
+Version 1.2 · 2026-12-18 · Kent Lundgren
 
 Arbetsregler för mappen och repot Oland: turism, helårsboende och kommunernas ekonomi på Öland. Den här filen är originalet. Gör ändringar här och höj versionsnumret.
 
@@ -35,9 +35,9 @@ Kontrollerade 2026-12-18.
 | Källa | Ger | Tänk på |
 |---|---|---|
 | [Tillväxtverket, Inkvarteringsstatistik 2025](https://tillvaxtverket.se/download/18.7cc6aa6319e368565ec2786e/1779173282252/Inkvartering_2025.pdf) | Gästnätter i riket och per län | Kalmar län är inte Öland. Rapporten har inga siffror per kommun. |
-| [Tillväxtverkets statistikportal](https://tillvaxtdata.tillvaxtverket.se/statistikportal) | Rapporten ovan hänvisar hit för mer statistik | Inte kontrollerat att siffror per kommun och månad finns. Öppnas i webbläsare. |
+| [Tillväxtverkets statistikportal, Inkvartering](https://tillvaxtdata.tillvaxtverket.se/statistikportal#page=72b01aa0-1d4a-425c-8684-dbce0319b39e) | Gästnätter per kommun och månad | Välj nivå Kommun och period. Öppnas i webbläsare. Airbnb ingår inte. |
 | [Tillväxtverket, Turismräkenskaper på läns- och kommunnivå](https://tillvaxtverket.se/download/18.765cee1a19e8cb76dc0c4f23/1780992533356/turismrakenskaper-lans-kommunniva-2025.pdf) | Turismkonsumtion, sysselsättning och förädlingsvärde | Bygger på en modell. Fritidshusens konsumtion är uppskattad. |
-| [SCB, folkmängd efter region och ålder](https://www.statistikdatabasen.scb.se/sq/79718) | Befolkning per kommun och ålder från 1968 | Skriv ut vilket år och datum siffran gäller. |
+| [SCB, folkmängd efter region och ålder](https://www.statistikdatabasen.scb.se/sq/79718) | Befolkning per kommun och ålder 1968–2024 | År 2025 ligger i egna tabeller med små slumpmässiga avvikelser (CKM). Länkarna finns i källistan i `index.html`. |
 | [Visita, rapport november 2025](https://visita.se/app/uploads/2025/12/Rapport_Nar-gasten-betalar-mer-an-notan_november2025.pdf) | Turismens skatteintäkter och kostnader i Borgholm 2023 (tabell 4, s. 18) | Visita är branschorganisation och part i frågan. Äldreomsorg och utbildning ingår inte i kostnaderna. |
 | [Region Kalmar län, Besöksnäringsstrategi 2030](https://utveckling.regionkalmar.se/globalassets/utvecklingsomraden/besoksnaring/besoksnaringsstrategi-2022-2030/besoksnaringsstrategi-2030-kalmar-lan.pdf) | Länets mål, bland annat fler besökare september till maj | Målen saknar siffror. |
 
@@ -50,9 +50,9 @@ Utgångspunkten är ett Facebookinlägg av Marcus Carlsson, 2026-12-16 (skärmbi
 | Borgholm 2023: 134 mnkr i skatteintäkter från turism, 58 mnkr till andra kommuner, 39 mnkr netto | Stämmer med Visita, tabell 4. Kostnaderna är 38 mnkr. |
 | Drygt fyra av tio gästnätter i Sverige på sommaren | Stämmer med Tillväxtverket: cirka 43 % år 2025. |
 | 100 000 fler gästnätter är 45 % fler, cirka 370 per dygn | Räkningen stämmer, givet 220 000 gästnätter i dag. |
-| 1,48 miljoner gästnätter på Öland, 85 % på sommaren | Inte kontrollerat mot grundkälla. |
+| 1,48 miljoner gästnätter på Öland, 85 % på sommaren | Stämmer för 2024 enligt statistikportalen. År 2025 var det 1,44 miljoner. Andelen 85 % gäller 2025. |
 | Rekommendationsbetyg 62, 59 och 52 | Inte kontrollerat mot grundkälla. |
-| Befolkning, medelålder, födda och döda samt bostäder | Inte kontrollerat mot SCB. |
+| Befolkning, medelålder, födda och döda samt bostäder | Stämmer med SCB. Nybyggda bostäder 2016–2025: 456 i Borgholm och 772 i Mörbylånga. Uppgiften om äldreboendet är inte kontrollerad. |
 | Strategin "Hela Öland, hela året" | Dokumentet hittades inte vid en sökning. |
 
 ## Fallgropar
@@ -73,5 +73,6 @@ Utgångspunkten är ett Facebookinlägg av Marcus Carlsson, 2026-12-16 (skärmbi
 
 - Repot är publikt. Andras texter och skärmbilder ska inte pushas utan att Kent har bestämt det. De undantas i `.gitignore`.
 - Versionsrad överst i egna dokument: `Version X.Y · ÅÅÅÅ-MM-DD · Kent Lundgren`.
+- När en siffra ändras i `index.html`: ändra i objektet DATA och i löptexten, nyckeltalen och jämförelsetabellen.
 - Kod i HTML, CSS och JavaScript kommenteras i detalj.
 - Kent granskar, committar och pushar själv i Cursor.

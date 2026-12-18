@@ -1,6 +1,8 @@
 # Oland
 
-Version 1.1 · 2026-12-18 · Kent Lundgren
+Live: <https://kentlundgren.github.io/Oland/>
+
+Version 1.2 · 2026-12-18 · Kent Lundgren
 
 Om Öland och frågan hur ön kan leva året runt: turism, helårsboende och kommunernas ekonomi. Siffrorna kommer från de källor som anges i varje dokument. Egna summeringar är inte kvalitetssäkrade, så kontrollera mot källan före återanvändning.
 
@@ -8,7 +10,7 @@ Om Öland och frågan hur ön kan leva året runt: turism, helårsboende och kom
 
 | Fil | Beskrivning |
 |---|---|
-| [index.html](./index.html) | Startsida, ännu tom |
+| [index.html](./index.html) | Kan Öland leva året runt? Tre delar med diagram: turism, helårsboende och kommunernas ekonomi |
 | [CLAUDE.md](./CLAUDE.md) | Arbetsregler: inriktning, begrepp, källor och kontrollerade siffror |
 | [AGENTS.md](./AGENTS.md) | Vägvisare till CLAUDE.md för andra AI-verktyg |
 
